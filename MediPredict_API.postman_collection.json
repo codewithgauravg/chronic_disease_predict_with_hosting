@@ -1,0 +1,124 @@
+{
+    "info": {
+        "name": "MediPredict AI API",
+        "description": "API collection for MediPredict AI Disease Prediction System by Gaurav Gupta",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Health Check",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/health",
+                    "host": ["{{base_url}}"],
+                    "path": ["health"]
+                }
+            }
+        },
+        {
+            "name": "Get Models",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{base_url}}/models",
+                    "host": ["{{base_url}}"],
+                    "path": ["models"]
+                }
+            }
+        },
+        {
+            "name": "Test Endpoint",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"test\": \"data\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/test",
+                    "host": ["{{base_url}}"],
+                    "path": ["test"]
+                }
+            }
+        },
+        {
+            "name": "Predict Diabetes",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"disease\": \"diabetes\",\n    \"features\": {\n        \"age\": 45,\n        \"gender\": \"Male\",\n        \"polyuria\": \"Yes\",\n        \"polydipsia\": \"Yes\",\n        \"sudden_weight_loss\": \"No\",\n        \"fatigue\": \"Yes\",\n        \"polyphagia\": \"No\",\n        \"visual_blurring\": \"Yes\",\n        \"delayed_healing\": \"No\",\n        \"fruity_breath\": \"No\",\n        \"tingling\": \"No\",\n        \"acanthosis\": \"No\",\n        \"family_history\": \"Yes\",\n        \"hypertension\": \"No\",\n        \"obesity\": \"Yes\",\n        \"reproductive_issue\": \"No\"\n    }\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/predict",
+                    "host": ["{{base_url}}"],
+                    "path": ["predict"]
+                }
+            }
+        },
+        {
+            "name": "Predict Hypertension",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"disease\": \"hypertension\",\n    \"features\": {\n        \"age\": 55,\n        \"bp_systolic\": 140,\n        \"bp_diastolic\": 90,\n        \"headache\": \"Yes\",\n        \"dizziness\": \"Yes\",\n        \"fatigue\": \"No\",\n        \"family_history\": \"Yes\",\n        \"smoking_alcohol\": \"Yes\",\n        \"diet_exercise\": \"No\",\n        \"other_conditions\": \"No\"\n    }\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/predict",
+                    "host": ["{{base_url}}"],
+                    "path": ["predict"]
+                }
+            }
+        },
+        {
+            "name": "Predict Obesity",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"disease\": \"obesity\",\n    \"features\": {\n        \"age\": 40,\n        \"excess_body_fat\": \"Yes\",\n        \"shortness_of_breath\": \"Yes\",\n        \"fatigue\": \"Yes\",\n        \"joint_or_back_pain\": \"Yes\",\n        \"excessive_sweating\": \"Yes\",\n        \"sleep_problems\": \"Yes\"\n    }\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/predict",
+                    "host": ["{{base_url}}"],
+                    "path": ["predict"]
+                }
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:5000",
+            "description": "Base URL for the API (change to your deployed URL for production)"
+        }
+    ]
+}
